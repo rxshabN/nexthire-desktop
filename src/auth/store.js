@@ -21,7 +21,6 @@ export function clearSession() {
   store.delete("session");
 }
 
-// --- NEW: Add these to persist the PKCE verifier ---
 export function setCodeVerifier(verifier) {
   store.set("pkce_verifier", verifier);
 }

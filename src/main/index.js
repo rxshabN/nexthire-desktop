@@ -17,7 +17,6 @@ import {
 
 let mainWindow;
 
-// CRITICAL: Single Instance Lock ensures deep links route to the same window
 const gotTheLock = app.requestSingleInstanceLock();
 
 if (!gotTheLock) {
@@ -56,15 +55,12 @@ app.whenReady().then(() => {
   setupProtocol();
   createWindow();
 
-  // --- IPC Handlers ---
   ipcMain.handle("auth:login", async () => await initiateLogin());
   ipcMain.handle("auth:getUser", () => getUserProfile());
   ipcMain.handle("auth:logout", () => {
     clearSession();
-    // Notify frontend to reset state
     if (mainWindow) mainWindow.webContents.send("auth:success", null);
   });
-  // --- Screenshot IPC Handlers ---
   ipcMain.handle("screenshot:getSource", async () => await getScreenSources());
   ipcMain.handle(
     "screenshot:save",
@@ -80,13 +76,11 @@ app.whenReady().then(() => {
     async (_, filename) => await openScreenshot(filename),
   );
 
-  // --- Handle Cold Start Deep Link (Windows/Linux) ---
   if (process.platform === "win32" || process.platform === "linux") {
     const url = extractUrlFromArgs(process.argv);
     if (url) processDeepLink(url, mainWindow);
   }
 
-  // --- Handle Deep Link (macOS) ---
   app.on("open-url", (event, url) => {
     event.preventDefault();
     if (url.startsWith("nexthire://")) {
@@ -99,7 +93,6 @@ app.whenReady().then(() => {
   });
 });
 
-// --- Handle Hot Start Deep Link (Windows/Linux) ---
 app.on("second-instance", (event, commandLine) => {
   const url = extractUrlFromArgs(commandLine);
   if (url) processDeepLink(url, mainWindow);

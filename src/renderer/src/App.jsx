@@ -1,7 +1,5 @@
 import React, { useState, useEffect } from "react";
 
-// --- SVG Icons ---
-// --- SVG Icons ---
 const CameraIcon = ({ className = "w-5 h-5" }) => (
   <svg
     xmlns="http://www.w3.org/2000/svg"
@@ -204,7 +202,6 @@ function App() {
     }
   };
 
-  // --- LOADING SCREEN ---
   if (loading) {
     return (
       <div className="flex h-screen w-screen items-center justify-center bg-slate-50">
@@ -218,11 +215,9 @@ function App() {
     );
   }
 
-  // --- LOGIN SCREEN ---
   if (!user) {
     return (
       <div className="flex h-screen w-screen items-center justify-center bg-gradient-to-br from-indigo-50 via-white to-slate-100 relative overflow-hidden">
-        {/* Decorative Background Elements */}
         <div className="absolute -top-40 -right-40 w-96 h-96 bg-indigo-400 rounded-full mix-blend-multiply filter blur-3xl opacity-20"></div>
         <div className="absolute -bottom-40 -left-40 w-96 h-96 bg-blue-400 rounded-full mix-blend-multiply filter blur-3xl opacity-20"></div>
 
@@ -255,15 +250,12 @@ function App() {
     );
   }
 
-  // --- MAIN DASHBOARD ---
   return (
     <div className="flex h-screen w-screen bg-slate-50 font-sans selection:bg-indigo-100 selection:text-indigo-900">
-      {/* Sidebar Navigation */}
       <div className="w-72 bg-slate-900 text-white flex flex-col justify-between shrink-0 shadow-xl z-10">
         <div>
           <div className="p-8 flex items-center space-x-3">
             <div className="w-10 h-10 bg-indigo-500 rounded-xl flex items-center justify-center shadow-lg">
-              {/* Cleanly centered without the margin! */}
               <CameraIcon className="w-6 h-6 text-white" />
             </div>
             <h2 className="text-2xl font-bold tracking-tight">NextHire</h2>
@@ -272,7 +264,6 @@ function App() {
           <div className="px-6 mt-4">
             <div className="p-4 bg-slate-800/50 border border-slate-700/50 rounded-2xl">
               <div className="flex items-center space-x-3">
-                {/* Added shrink-0 so long emails don't squash the circle */}
                 <div className="w-10 h-10 shrink-0 rounded-full bg-gradient-to-tr from-indigo-400 to-blue-400 flex items-center justify-center shadow-inner">
                   <UserIcon />
                 </div>
@@ -304,9 +295,7 @@ function App() {
         </div>
       </div>
 
-      {/* Main Content Area */}
       <div className="flex-1 flex flex-col h-full overflow-hidden bg-slate-50/50">
-        {/* Top Header */}
         <div className="px-10 py-8 border-b border-slate-200 bg-white/80 backdrop-blur-sm shrink-0 flex justify-between items-center z-0">
           <div>
             <h1 className="text-3xl font-extrabold text-slate-900 tracking-tight">
@@ -358,7 +347,6 @@ function App() {
           </button>
         </div>
 
-        {/* Screenshots Grid Area */}
         <div className="p-10 flex-1 overflow-y-auto">
           {screenshots.length === 0 ? (
             <div className="flex flex-col items-center justify-center h-full max-h-[400px] border-2 border-dashed border-slate-300 rounded-3xl bg-slate-100/50">
@@ -377,7 +365,6 @@ function App() {
                   key={shot.filename}
                   className="bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden flex flex-col group hover:-translate-y-1"
                 >
-                  {/* Thumbnail Image */}
                   <div
                     className="h-48 bg-slate-100 border-b border-slate-100 overflow-hidden cursor-pointer relative"
                     onClick={() => handleOpen(shot.filename)}
@@ -394,7 +381,6 @@ function App() {
                     />
                   </div>
 
-                  {/* Card Metadata */}
                   <div className="p-5 flex flex-col flex-1 justify-between bg-white relative">
                     <div>
                       <p

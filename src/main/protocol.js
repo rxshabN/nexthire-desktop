@@ -16,12 +16,8 @@ export function setupProtocol() {
     app.setAsDefaultProtocolClient("nexthire");
   }
 
-  // --- NEW: Register custom protocol to safely serve local images ---
-  // We use protocol.handle() as recommended by Electron v25+ documentation
   protocol.handle("nexthire-img", (request) => {
-    // Convert nexthire-img://C:/Users/... to a proper file:// URL
     const filePath = request.url.replace("nexthire-img://", "");
-    // Decode URI components (e.g., %20 to spaces)
     const decodedPath = decodeURIComponent(filePath);
     return net.fetch(url.pathToFileURL(decodedPath).toString());
   });
@@ -33,7 +29,6 @@ export async function processDeepLink(url, mainWindow) {
     if (mainWindow && !mainWindow.isDestroyed()) {
       if (mainWindow.isMinimized()) mainWindow.restore();
       mainWindow.focus();
-      // Push the user data directly to React in real-time
       mainWindow.webContents.send("auth:success", user);
     }
   } catch (error) {

@@ -41,8 +41,14 @@
       "createDesktopShortcut": true
     },
     "mac": {
-      "target": "dmg",
-      "identity": "NextHire Engineering",
+      "target": {
+        "target": "dmg",
+        "arch": [
+          "x64",
+          "arm64"
+        ]
+      },
+      "identity": "-",
       "hardenedRuntime": true,
       "gatekeeperAssess": false,
       "extendInfo": {

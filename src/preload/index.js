@@ -16,7 +16,6 @@ contextBridge.exposeInMainWorld("api", {
       return () => ipcRenderer.removeListener("auth:error", subscription);
     },
   },
-  // NEW: This fixes the "Cannot read properties of undefined" error!
   screenshot: {
     getSource: () => ipcRenderer.invoke("screenshot:getSource"),
     save: (base64Data) => ipcRenderer.invoke("screenshot:save", base64Data),
