@@ -42,8 +42,12 @@
     },
     "mac": {
       "target": "dmg",
+      "identity": "NextHire Engineering",
       "hardenedRuntime": true,
-      "gatekeeperAssess": false
+      "gatekeeperAssess": false,
+      "extendInfo": {
+        "NSCameraUsageDescription": "This app requires camera access to take screenshots."
+      }
     }
   },
   "dependencies": {
